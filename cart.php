@@ -1,6 +1,7 @@
 <?php
 session_start(); // Start the session to access cart data
 require_once 'plans_config.php';
+require_once 'components/header.php';
 
 // Check if user is logged in
 // Check if user is logged in - REMOVED to allow guest checkout flow
@@ -40,13 +41,13 @@ foreach ($cartItems as $item) {
 $cartItemCount = count($cartItems);
 ?>
 
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LimoGen - Your Cart</title>
-    <!-- CSS links -->
+    
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/all.min.css">
     <link rel="stylesheet" href="assets/css/animate.css">
@@ -183,20 +184,20 @@ $cartItemCount = count($cartItems);
                     </div>
                 </div>
                 <div class="header-right d-flex justify-content-end align-items-center">
-                    <!-- Cart Icon with dynamic cart count -->
+                  
                     <div class="cart-icon">
                         <a href="cart.php">
-                            <i class="fa-solid fa-cart-shopping"></i> <!-- Cart icon image -->
-                            <span class="cart-count"><?php echo $cartItemCount; ?></span> <!-- Dynamic cart count -->
+                            <i class="fa-solid fa-cart-shopping"></i> 
+                            <span class="cart-count"><?php echo $cartItemCount; ?></span> 
                         </a>
                     </div>
 
-                    <!-- Get a quote button -->
+                    
                     <a href="contact.php" class="pp-theme-btn">
                         Get a quote <i class="fa-solid fa-arrow-right-long"></i>
                     </a>
 
-                    <!-- Mobile Hamburger Icon -->
+                    
                     <div class="header__hamburger d-xl-none my-auto">
                         <div class="sidebar__toggle">
                             <div class="header-bar style-1">
@@ -209,7 +210,7 @@ $cartItemCount = count($cartItems);
             </div>
         </div>
     </div>
-</header>
+</header> -->
   <div class="pp-breadcrumb-wrapper fix bg-cover" style="background-image: url(assets/img/inner-page/breadcrumb2.png);">
         <div class="container">
             <div class="pp-page-heading">

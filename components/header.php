@@ -1,10 +1,11 @@
-<?php
+<?php 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 // Get the number of items in the cart (count cart items stored in the session)
 $cartItemCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <!--<< Header Area >>-->
@@ -22,6 +23,7 @@ $cartItemCount = isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
     <link rel="shortcut icon" href="assets/img/logo/logo">
     <!--<< Bootstrap min.css >>-->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
     <!--<< All Min Css >>-->
     <link rel="stylesheet" href="assets/css/all.min.css">
     <!--<< Animate.css >>-->

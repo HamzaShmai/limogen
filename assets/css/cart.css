@@ -1,0 +1,103 @@
+.cart-section {
+  padding: 100px 0;
+  height: 150vh;
+  background-color: #f9f9f9;
+}
+.cart-table {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+.cart-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cart-table th {
+  background-color: #f4f4f4;
+  padding: 20px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+}
+.cart-table td {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  color: #666;
+}
+.cart-table td.product-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 18px;
+}
+.cart-table td.product-price {
+  font-weight: 600;
+  color: var(--theme-color);
+  font-size: 18px;
+}
+.cart-summary {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+.cart-summary h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.cart-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+.cart-summary ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  color: #666;
+}
+.cart-summary ul li:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: #333;
+  font-size: 20px;
+}
+.checkout-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background-color: var(
+    --theme-color
+  ); /* Assuming theme color variable exists */
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+.checkout-btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+/* Fallback if var(--theme-color) isn't defined in main.css */
+:root {
+  --theme-color: #ff5e14;
+}
+.pricing-button {
+  position: relative;
+}
+.btn-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}

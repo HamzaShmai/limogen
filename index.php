@@ -1,5 +1,9 @@
-<?php include 'components/header.php'; ?>
+<?php include 'components/header.php';
 
+
+
+?>
+<?php include 'plans_config.php'; ?>
     <section class="pp-hero-section pp-hero-1 fix">
         <div class="top-shape">
             <img src="assets/img/home-1/hero/hero-bg.png" alt="img">
@@ -418,6 +422,7 @@
         <div class="top-shape">
             <img src="assets/img/home-1/feature/bg-shape.png" alt="img">
         </div>
+       
         <div class="container">
             <div class="pp-section-title text-center">
                 <span class="pp-sub-title wow fadeInUp">
@@ -498,7 +503,16 @@
                                             <?php endforeach; ?>
                                         </ul>
                                     </div>
-                                    <div class="pricing-button">
+                                    <div class="pricing-button"  >
+                                    <?php
+                                     $planPrice = str_replace('$', '', $plan['label']);
+                                    foreach($_SESSION['cart'] as $cart){
+                                        if($planPrice == $cart['price']){
+                                            echo '<div class="btn-overlay"></div>';
+                                        }
+                                    }
+                                    ?>
+                                   
                                         <form method="POST" action="pricing.php">
                                             <input type="hidden" name="plan" value="<?php echo $plan['cart_name']; ?>">
                                             <input type="hidden" name="price" value="<?php echo $plan['price']; ?>">

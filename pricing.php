@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_to_cart'])) {
     $price = $_POST['price'];
 
     // Add selected plan to the session cart
-    $_SESSION['cart'][] = ['plan' => $plan, 'price' => $price];
+    $_SESSION['cart'] = [['plan' => $plan, 'price' => $price]];
 
     // Redirect to the cart page after adding the item to the cart
     header("Location: cart.php");
@@ -45,8 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_to_cart'])) {
             <div class="pricing-two__tab">
                 <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active custom-tab-link" id="pt-1-tab" type="button" role="tab">Monthly</button>
-                        <button class="nav-link custom-tab-link" id="pt-2-tab" type="button" role="tab">Yearly</button>
+                        <button class="nav-link active custom-tab-link" id="pt-1-tab" data-bs-toggle="tab" data-bs-target="#pt-1" type="button" role="tab" aria-controls="pt-1" aria-selected="true">Monthly</button>
+                        <button class="nav-link custom-tab-link" id="pt-2-tab" data-bs-toggle="tab" data-bs-target="#pt-2" type="button" role="tab" aria-controls="pt-2" aria-selected="false">Yearly</button>
                     </div>
                 </nav>
             </div>
@@ -54,42 +54,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_to_cart'])) {
                 document.addEventListener('DOMContentLoaded', function() {
                     console.log('Pricing script loaded');
                     
-                    var monthlyBtn = document.getElementById('pt-1-tab');
+                    // Explicitly initialize Bootstrap tabs
+                    var triggerTabList = [].slice.call(document.querySelectorAll('#nav-tab button'))
+                    triggerTabList.forEach(function (triggerEl) {
+                        var tabTrigger = new bootstrap.Tab(triggerEl)
+
+                        triggerEl.addEventListener('click', function (event) {
+                            event.preventDefault()
+                            tabTrigger.show()
+                            console.log('Tab Clicked:', triggerEl.id);
+                        })
+                    })
+
                     var yearlyBtn = document.getElementById('pt-2-tab');
-                    var monthlyContent = document.getElementById('pt-1');
-                    var yearlyContent = document.getElementById('pt-2');
-
-                    function activateMonthly(e) {
-                        if(e) { e.preventDefault(); e.stopImmediatePropagation(); }
-                        console.log('Switching to Monthly');
-                        
-                        monthlyBtn.classList.add('active');
-                        yearlyBtn.classList.remove('active');
-                        monthlyContent.classList.add('show', 'active');
-                        yearlyContent.classList.remove('show', 'active');
+                    if(yearlyBtn) {
+                        yearlyBtn.addEventListener('shown.bs.tab', function (e) {
+                            console.log('Switched to Yearly');
+                            // Popup Logic
+                            if (!sessionStorage.getItem('discountShown') && typeof $ !== 'undefined' && $.magnificPopup) {
+                                $.magnificPopup.open({
+                                    items: { src: '#discountPopup', type: 'inline' },
+                                    closeBtnInside: true
+                                });
+                                sessionStorage.setItem('discountShown', 'true');
+                            }
+                        });
                     }
-
-                    function activateYearly(e) {
-                        if(e) { e.preventDefault(); e.stopImmediatePropagation(); }
-                        console.log('Switching to Yearly');
-
-                        yearlyBtn.classList.add('active');
-                        monthlyBtn.classList.remove('active');
-                        yearlyContent.classList.add('show', 'active');
-                        monthlyContent.classList.remove('show', 'active');
-                        
-                        // Popup Logic
-                        if (!sessionStorage.getItem('discountShown') && typeof $ !== 'undefined' && $.magnificPopup) {
-                            $.magnificPopup.open({
-                                items: { src: '#discountPopup', type: 'inline' },
-                                closeBtnInside: true
-                            });
-                            sessionStorage.setItem('discountShown', 'true');
-                        }
-                    }
-
-                    if(monthlyBtn) monthlyBtn.addEventListener('click', activateMonthly);
-                    if(yearlyBtn) yearlyBtn.addEventListener('click', activateYearly);
                 });
             </script>
             <div class="pricing__tab-content">
